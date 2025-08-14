@@ -1,0 +1,10 @@
+version: '2'
+
+services:
+  aprendendo_app:
+    image: ambientum/php:8.1-nginx
+    ports:
+      - '99:8080'
+    volumes:
+      - '.:/var/www/app'
+
