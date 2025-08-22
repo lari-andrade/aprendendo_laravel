@@ -75,7 +75,7 @@ Route::prefix('autores')->group(function(){
 
     Route::delete('{id}', [AutorController::class, 'deletar_autor']);
 
-})
+});
 
 Route::prefix('generos')->group(function(){
 
@@ -89,4 +89,4 @@ Route::prefix('generos')->group(function(){
 
     Route::delete('{id}', [GeneroController::class, 'deletar_genero']);
 
-})
+});

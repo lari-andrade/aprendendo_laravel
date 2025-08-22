@@ -3,32 +3,31 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Genero;
-use DB;
+use App\Http\Services\GeneroService;
 
 class GeneroController extends Controller
 {
+
+    public $generoService;
+
+    public function __construct(GeneroService $generoService){
+        $this->generoService = $generoService;
+    }
+
     public function lista(){
-        return Genero::all();
+        return response($this->generoService->lista(), 200);
     }
     
     public function criar(Request $dados){
-        return Genero::create($dados->all());
     }
 
     public function pegar_genero($id){
-        return Genero::find($id);
     }
 
     public function atualizar_genero(Request $dados){
-        $genero = Genero::find($dados->id);
-        $genero_atualizado = $genero->update($dados->all());
-        return $genero_atualizado;
+        
     }
 
     public function deletar_genero($id){
-        $genero = Genero::find($id);
-        $genero->delete();
-        return true;
     }
 }
