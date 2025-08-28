@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Services\AutorService;
 use App\Models\Autor;
-use DB;
+
 
 class AutorController extends Controller
 {
@@ -14,7 +15,8 @@ class AutorController extends Controller
 
     public function criar(Request $dados){
         //dd($dados->all());
-        return Autor::create($dados->all());
+        Autor::create($dados->all());
+        return redirect("/autores");
     }
 
     public function pegar_autor($id){
@@ -31,5 +33,20 @@ class AutorController extends Controller
         $autor = Autor::find($id);
         $autor->delete();
         return true;
+    }
+
+    public function lista_web(){
+        $autores = $this->lista();
+        return view('autores.index', compact('autores'));
+    }
+
+    public function form(){
+        return view('autores.form');
+    }
+
+    public function criar_web(Request $dados){
+        dd($dados->all());
+        Autor::create($dados->all());
+        return redirect("/autores");
     }
 }

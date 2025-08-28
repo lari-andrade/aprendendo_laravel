@@ -2,6 +2,8 @@
 
 namespace App\Http\Repositories;
 
+use App\Models\Autor;
+
 class AutorRepository{
 
     public $modelo = Autor::class;
