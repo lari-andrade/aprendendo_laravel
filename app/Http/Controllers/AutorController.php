@@ -9,30 +9,30 @@ use App\Models\Autor;
 
 class AutorController extends Controller
 {
+    public AutorService $autorService;
+
+    public function __construct(AutorService $autorService){
+        $this->autorService = $autorService;
+    }
+
     public function lista(){
-        return Autor::all();
+        return response($this->autorService->lista(), 200);
     }
 
     public function criar(Request $dados){
-        //dd($dados->all());
-        Autor::create($dados->all());
-        return redirect("/autores");
+        return $this->autorService->criar($dados->all());
     }
 
     public function pegar_autor($id){
-        return Autor::find($id);
+        return response($this->autorService->pegar_autor($id), 200);
     }
 
     public function atualizar_autor(Request $dados){
-        $autor = Autor::find($dados->id);
-        $autor_atualizado = $autor->update($dados->all());
-        return $autor_atualizado;
+        return response($this->autorService->atualizar_autor($dados->all()), 200);
     }
 
     public function deletar_autor($id){
-        $autor = Autor::find($id);
-        $autor->delete();
-        return true;
+        return response($this->autorService->deletar_autor($id), 200);
     }
 
     public function lista_web(){
@@ -40,13 +40,17 @@ class AutorController extends Controller
         return view('autores.index', compact('autores'));
     }
 
-    public function form(){
-        return view('autores.form');
+    public function form_web($id){
+        $autor = '';
+        if($id){
+            $autor = $this->pegar_autor($id);
+        }
+        return view('autores.form', compact('autor'));
     }
 
-    public function criar_web(Request $dados){
-        dd($dados->all());
-        Autor::create($dados->all());
-        return redirect("/autores");
-    }
+    // public function deletar_autor($id){
+    //     $autor = Autor::find($id);
+    //     $autor->delete();
+    //     return true;
+    // }
 }

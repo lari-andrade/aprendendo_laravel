@@ -25,7 +25,7 @@ Route::prefix('autores')->group(function(){
 
     Route::post('/', [AutorController::class, 'criar_web']);
 
-    Route::get('/form', [AutorController::class, 'form']);
+    Route::get('/form/{id?}', [AutorController::class, 'form_web']);
 
 });
 

@@ -12,6 +12,7 @@
                     <th>ID</th>
                     <th>NOME</th>
                     <th>IDADE</th>
+                    <th>AÇÕES</th>
                 </tr>
             </thead>
 
@@ -26,6 +27,10 @@
                         </td>
                         <td>
                             {{ $autor->idade }}
+                        </td>
+                        <td>
+                            <a href='/autores/form/{{$autor->id}}' class='btn btn-warning'>Editar</a>
+                            <a href='/api/autores/{{$autor->id}}' class='btn btn-danger'>Deletar</a>
                         </td>
                     </tr>
                 @endforeach
